@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Empresa IA" />
+  <title>Empresa IA — Control Plane de Agentes</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">⚡</div>
+        <div class="brand-text">
+          <span class="brand-title">Empresa IA</span>
+          <span class="brand-sub">Control Plane · Gratis</span>
+        </div>
+      </div>
+
+      <div class="sidebar-company">
+        <label class="micro-label">EMPRESA ACTIVA</label>
+        <div class="company-select-row">
+          <select id="desktop-company-select" class="select-input" aria-label="Cambiar empresa"></select>
+          <button class="icon-btn" data-action="open-company-modal" title="Nueva / Gestionar empresas">＋</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="desktop-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>Panel</span>
+        </button>
+        <button class="nav-item" data-view="board">
+          <span class="nav-icon">📋</span><span>Tablero</span>
+          <span class="nav-badge hidden" id="badge-board-desktop">0</span>
+        </button>
+        <button class="nav-item" data-view="org">
+          <span class="nav-icon">🌳</span><span>Organigrama</span>
+        </button>
+        <button class="nav-item" data-view="approvals">
+          <span class="nav-icon">✅</span><span>Aprobaciones</span>
+          <span class="nav-badge badge-warn hidden" id="badge-approvals-desktop">0</span>
+        </button>
+        <button class="nav-item" data-view="budget">
+          <span class="nav-icon">💰</span><span>Presupuesto</span>
+        </button>
+        <button class="nav-item" data-view="activity">
+          <span class="nav-icon">📜</span><span>Actividad</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary btn-full install-pwa-btn" data-action="install-pwa">
+          <span>📲 Instalar app</span>
+        </button>
+        <button class="btn btn-secondary btn-full" data-action="open-api-modal">
+          <span>⚙️ Configurar APIs</span>
+          <span class="api-dot" id="sidebar-api-dot"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-company-wrap">
+            <select id="mobile-company-select" class="select-input select-compact" aria-label="Empresa activa"></select>
+            <button class="icon-btn icon-btn-sm" data-action="open-company-modal" title="Empresas">＋</button>
+          </div>
+          <h1 class="page-title desktop-only" id="topbar-title">Panel</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="pill-btn install-pwa-btn" data-action="install-pwa" id="topbar-install-btn" title="Instalar app en pantalla de inicio">
+            <span>📲</span><span class="hide-xs">Instalar</span>
+          </button>
+          <button class="pill-btn" data-action="open-api-modal" id="topbar-api-btn" title="Configurar llaves Groq / Gemini">
+            <span class="api-dot" id="topbar-api-dot"></span>
+            <span id="topbar-api-label">APIs</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-run-round" data-action="run-round">
+            <span>⚡ Ronda</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Execution Banner -->
+      <div id="live-banner" class="live-banner hidden">
+        <div class="live-banner-left">
+          <span class="pulse-dot"></span>
+          <span id="live-banner-text">Ejecutando ronda...</span>
+        </div>
+        <button class="btn btn-danger btn-xs" id="btn-stop-run" data-action="stop-run">⏹ Detener</button>
+      </div>
+
+      <!-- Content Area -->
+      <main id="view-container" class="view-container"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="mobile-nav">
+      <button class="bnav-item active" data-view="dashboard">
+        <span class="bnav-icon">📊</span>
+        <span class="bnav-label">Panel</span>
+      </button>
+      <button class="bnav-item" data-view="board">
+        <span class="bnav-icon">📋</span>
+        <span class="bnav-label">Tablero</span>
+      </button>
+      <button class="bnav-item" data-view="org">
+        <span class="bnav-icon">🌳</span>
+        <span class="bnav-label">Equipo</span>
+      </button>
+      <button class="bnav-item" data-view="approvals">
+        <span class="bnav-icon">✅</span>
+        <span class="bnav-label">Aprobar</span>
+        <span class="bnav-badge hidden" id="badge-approvals-mobile">0</span>
+      </button>
+      <button class="bnav-item" data-view="budget">
+        <span class="bnav-icon">💰</span>
+        <span class="bnav-label">Gastos</span>
+      </button>
+      <button class="bnav-item" data-view="activity">
+        <span class="bnav-icon">📜</span>
+        <span class="bnav-label">Log</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal / Bottom Sheet Host -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" data-action="close-modal"></div>
+  <div id="modal-container" class="modal-sheet hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Host -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
